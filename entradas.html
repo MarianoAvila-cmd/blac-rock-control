@@ -1,0 +1,280 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BLACK ROCK - Control de Entradas</title>
+
+    <link rel="stylesheet" href="entradas.css?v=3">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- BARRA LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <img src="logo-blackrock.webp" alt="BLACK ROCK">
+            </div>
+
+            <nav class="menu">
+
+                <p class="menu-titulo">PRINCIPAL</p>
+
+                <a href="#inicio"
+                   class="menu-item activo"
+                   onclick="cambiarPantalla('inicio')">
+                    <span>▦</span>
+                    Inicio
+                </a>
+
+                <a href="#formulario"
+                   class="menu-item"
+                   onclick="cambiarPantalla('formulario')">
+                    <span>＋</span>
+                    Nuevo evento
+                </a>
+
+                <a href="#lista"
+                   class="menu-item"
+                   onclick="cambiarPantalla('lista')">
+                    <span>▤</span>
+                    Mis eventos
+                </a>
+
+                <a href="#archivo"
+                   class="menu-item"
+                   onclick="cambiarPantalla('archivo')">
+                    <span>📁</span>
+                    Archivo de eventos
+                </a>
+
+                <p class="menu-titulo">SISTEMA</p>
+
+                <div class="sidebar-footer">
+                    <span class="estado-online"></span>
+                    Sistema activo
+                </div>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- BARRA SUPERIOR -->
+            <header class="topbar">
+
+                <div>
+                    <p class="topbar-subtitulo">PANEL DE ADMINISTRACIÓN</p>
+                    <h1>Control de eventos</h1>
+                </div>
+
+                <div class="admin-info">
+                    <div class="admin-avatar">BR</div>
+
+                    <div>
+                        <strong>BLACK ROCK</strong>
+                        <small>Administrador</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- PANTALLA INICIO -->
+            <section class="bienvenida pantalla" id="inicio">
+
+                <div>
+                    <span class="etiqueta">EVENT MANAGEMENT</span>
+
+                    <h2>Bienvenido a <span>BLACK ROCK</span></h2>
+
+                    <p>
+                        Administrá tus eventos y controlá cada entrada
+                        desde un solo lugar.
+                    </p>
+                </div>
+
+                <div class="bienvenida-icono">
+                    🎟️
+                </div>
+
+            </section>
+
+
+            <!-- PANTALLA NUEVO EVENTO -->
+            <section
+                class="seccion-eventos pantalla"
+                id="formulario"
+                style="display: none;"
+            >
+
+                <div class="seccion-titulo">
+                    <div>
+                        <span class="etiqueta">ADMINISTRACIÓN</span>
+                        <h2>Crear evento</h2>
+                    </div>
+                </div>
+
+
+                <div class="card formulario-evento">
+
+                    <h3>+ NUEVO EVENTO</h3>
+
+                    <input
+                        id="nombreEvento"
+                        placeholder="Nombre del evento"
+                    >
+
+                    <label>Fecha y hora de cierre</label>
+
+                    <input
+                        id="fechaEvento"
+                        type="datetime-local"
+                    >
+
+                    <div class="separador"></div>
+
+                    <h3>🎟️ TIPOS DE ENTRADAS</h3>
+
+                    <div id="tiposEntradas">
+
+                        <div class="entrada-form">
+
+                            <input
+                                type="text"
+                                class="nombreEntrada"
+                                placeholder="Ej: Anticipada 1"
+                            >
+
+                            <input
+                                type="number"
+                                class="precioEntrada"
+                                placeholder="Precio $"
+                            >
+
+                            <input
+                                type="number"
+                                class="stockEntrada"
+                                placeholder="Stock inicial (vacío = sin límite)"
+                                min="1"
+                            >
+
+                            <button
+                                type="button"
+                                class="eliminar-entrada"
+                                onclick="eliminarEntrada(this)"
+                            >✕</button>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="agregar-entrada"
+                        onclick="agregarEntrada()"
+                    >
+                        + Agregar tipo de entrada
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="crearEvento()"
+                    >
+                        CREAR EVENTO
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PANTALLA MIS EVENTOS -->
+            <section
+                class="seccion-eventos pantalla"
+                id="lista"
+                style="display: none;"
+            >
+
+                <div class="seccion-titulo">
+                    <div>
+                        <span class="etiqueta">GESTIÓN</span>
+                        <h2>Mis eventos</h2>
+                    </div>
+                </div>
+
+                <div id="lista-eventos">
+                    <!-- JavaScript carga los eventos acá -->
+                </div>
+
+            </section>
+
+
+            <!-- PANTALLA ARCHIVO DE EVENTOS -->
+            <section
+                class="seccion-eventos pantalla"
+                id="archivo"
+                style="display: none;"
+            >
+
+                <div class="seccion-titulo">
+                    <div>
+                        <span class="etiqueta">REGISTROS HISTÓRICOS</span>
+                        <h2>📁 Archivo de eventos</h2>
+
+                        <p class="archivo-descripcion">
+                            Consultá los eventos finalizados y sus resultados.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="lista-archivo">
+                    <!-- JavaScript carga los eventos finalizados acá -->
+                </div>
+
+            </section>
+
+
+            <!-- PIE DE PÁGINA -->
+            <footer class="footer">
+                BLACK ROCK © 2026 — SISTEMA DE CONTROL DE ENTRADAS
+            </footer>
+
+        </main>
+
+    </div>
+
+
+<!-- MODAL HISTORIAL -->
+<div id="modalHistorial" class="modal-historial">
+
+    <div class="historial-contenido">
+
+        <button class="cerrar-historial"
+                onclick="cerrarHistorial()">
+            ✕
+        </button>
+
+        <h2 id="tituloHistorial">Historial de ventas</h2>
+
+        <div id="contenidoHistorial">
+        </div>
+
+    </div>
+
+</div>
+
+
+    <script src="entradas.js"></script>
+
+</body>
+</html>
+```

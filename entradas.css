@@ -1,0 +1,1124 @@
+ 
+/* ==========================================
+   BLACK ROCK - CONTROL DE ENTRADAS
+   DISEÑO PRINCIPAL
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fondo: #0b0b0e;
+    --panel: #141418;
+    --panel-secundario: #1c1c22;
+    --rojo: #e50914;
+    --rojo-hover: #ff202a;
+    --texto: #f5f5f5;
+    --texto-secundario: #9999a3;
+    --borde: #292930;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 16px;
+    background: var(--rojo);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: var(--rojo-hover);
+    transform: translateY(-1px);
+}
+
+input {
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 15px;
+    background: var(--panel-secundario);
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    color: white;
+    outline: none;
+    font-size: 13px;
+}
+
+input:focus {
+    border-color: var(--rojo);
+}
+
+input::placeholder {
+    color: #777780;
+}
+
+label {
+    display: block;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+/* ==========================================
+   ESTRUCTURA GENERAL
+========================================== */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #111114;
+    border-right: 1px solid var(--borde);
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    padding: 0 5px 25px;
+    border-bottom: 1px solid var(--borde);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo img {
+    width: 100%;
+    max-width: 190px;
+    height: 130px;
+    object-fit: contain;
+}
+
+.menu {
+    margin-top: 35px;
+}
+
+.menu-titulo {
+    color: #666670;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding: 0 12px;
+    margin: 25px 0 12px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    color: #aaaab3;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.menu-item span {
+    font-size: 18px;
+}
+
+.menu-item:hover,
+.menu-item.activo {
+    background: rgba(229, 9, 20, .12);
+    color: white;
+}
+
+.menu-item.activo {
+    border-left: 3px solid var(--rojo);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 12px 0;
+    border-top: 1px solid var(--borde);
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+.estado-online {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #16a34a;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+/* ==========================================
+   CONTENIDO PRINCIPAL
+========================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 45px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.topbar-subtitulo {
+    color: var(--texto-secundario);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    border: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+.admin-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-avatar {
+    width: 42px;
+    height: 42px;
+    background: var(--rojo);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.admin-info strong,
+.admin-info small {
+    display: block;
+}
+
+.admin-info strong {
+    font-size: 12px;
+}
+
+.admin-info small {
+    color: var(--texto-secundario);
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+/* ==========================================
+   BIENVENIDA
+========================================== */
+
+.bienvenida {
+    margin-top: 30px;
+    padding: 35px;
+    min-height: 190px;
+    background: linear-gradient(110deg, #211014, #17171d 65%, #241014);
+    border: 1px solid #382027;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.etiqueta {
+    color: var(--rojo);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.bienvenida h2 {
+    font-size: 29px;
+    margin: 13px 0;
+}
+
+.bienvenida h2 span {
+    color: var(--rojo);
+}
+
+.bienvenida p {
+    color: #aaaab3;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.bienvenida-icono {
+    font-size: 65px;
+    opacity: .8;
+}
+
+/* ==========================================
+   SECCIONES
+========================================== */
+
+.seccion-eventos {
+    margin-top: 40px;
+    scroll-margin-top: 25px;
+}
+
+.seccion-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.seccion-titulo h2 {
+    font-size: 22px;
+    margin-top: 8px;
+}
+
+/* ==========================================
+   FORMULARIOS Y TARJETAS GENERALES
+========================================== */
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.formulario-evento {
+    max-width: 850px;
+}
+
+.card h3 {
+    font-size: 15px;
+    margin-bottom: 20px;
+    letter-spacing: .5px;
+}
+
+.separador {
+    height: 1px;
+    background: var(--borde);
+    margin: 15px 0 25px;
+}
+
+/* ==========================================
+   TIPOS DE ENTRADAS DEL FORMULARIO
+========================================== */
+
+.entrada-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.entrada-form input {
+    min-width: 0;
+}
+
+.entrada-form button {
+    margin-bottom: 15px;
+    background: #302025;
+    color: #ff777d;
+}
+
+/* ==========================================
+   BOTONES GENERALES
+========================================== */
+
+.agregar-entrada {
+    background: #292930;
+    border: 1px solid #393941;
+    margin-bottom: 15px;
+}
+
+.agregar-entrada:hover {
+    background: #383840;
+}
+
+/* ==========================================
+   TARJETAS DE EVENTOS
+========================================== */
+
+#lista-eventos,
+#lista-archivo {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 22px;
+}
+
+.tarjeta-evento {
+    width: 100%;
+    padding: 28px;
+    margin: 0;
+    background: linear-gradient(145deg, #19191f, #111114);
+    border: 1px solid #303038;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .18);
+}
+
+.tarjeta-evento > p {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.evento-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.evento-cabecera h2 {
+    font-size: 25px;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.estado-evento {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #4ade80;
+    background: rgba(22, 163, 74, .13);
+    border: 1px solid rgba(22, 163, 74, .3);
+}
+
+.tarjeta-evento hr {
+    border: none;
+    height: 1px;
+    background: var(--borde);
+    margin: 23px 0;
+}
+
+.tarjeta-evento > h3 {
+    margin: 10px 0 18px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #f5f5f5;
+}
+
+/* ==========================================
+   CATEGORÍAS DE ENTRADAS
+========================================== */
+
+.categorias-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.categoria-entrada {
+    min-width: 0;
+    padding: 20px;
+    background: #1c1c22;
+    border: 1px solid #303038;
+    border-radius: 11px;
+    transition: .2s;
+}
+
+.categoria-entrada:hover {
+    border-color: #633038;
+    transform: translateY(-2px);
+}
+
+.categoria-entrada h4 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.categoria-entrada p {
+    color: #aaaab3;
+    font-size: 12px;
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   BARRA DE STOCK
+========================================== */
+
+.categoria-entrada .barra-stock {
+    width: 100%;
+    height: 8px;
+    margin: 12px 0;
+    background: #38383e;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.categoria-entrada .progreso-stock {
+    height: 100%;
+    background: linear-gradient(90deg, #a3000a, #ff303a);
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+/* ==========================================
+   BOTONES DE VENTA
+========================================== */
+
+.acciones-venta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.acciones-venta button {
+    min-width: 0;
+    padding: 11px 7px;
+    font-size: 11px;
+}
+
+.categoria-entrada > button {
+    width: 100%;
+    margin-top: 12px;
+    background: #29292e;
+    color: white;
+    border: 1px solid #633038;
+}
+
+.categoria-entrada > button:hover {
+    background: var(--rojo);
+}
+
+/* ==========================================
+   RESUMEN DE VENTAS
+========================================== */
+
+.tarjeta-evento .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.tarjeta-evento .grid p {
+    padding: 15px;
+    background: #202025;
+    border: 1px solid #303038;
+    border-radius: 9px;
+    color: #c5c5ce;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.tarjeta-evento .grid p:first-child {
+    border-top: 2px solid #16a34a;
+}
+
+.tarjeta-evento .grid p:nth-child(2) {
+    border-top: 2px solid #3b82f6;
+}
+
+.tarjeta-evento .grid p:nth-child(3) {
+    border-top: 2px solid #a855f7;
+}
+
+/* ==========================================
+   ACCIONES DEL EVENTO
+========================================== */
+
+.acciones-evento {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.acciones-evento button {
+    flex: 1;
+    min-width: 150px;
+}
+
+.acciones-evento button:first-child {
+    background: #292930;
+    border: 1px solid #393941;
+}
+
+.acciones-evento button:last-child {
+    background: #302025;
+    color: #ff777d;
+    border: 1px solid #51252d;
+}
+
+.acciones-evento button:last-child:hover {
+    background: var(--rojo);
+    color: white;
+}
+
+/* ==========================================
+   HISTORIAL
+========================================== */
+
+.venta-historial {
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #202025;
+    border: 1px solid #303038;
+    border-radius: 9px;
+}
+
+.venta-historial p {
+    color: #bbb;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.venta-historial button {
+    width: 100%;
+    margin-top: 8px;
+    background: #302025;
+    color: #ff777d;
+    border: 1px solid #51252d;
+    font-size: 11px;
+}
+
+/* ==========================================
+   MODAL HISTORIAL
+========================================== */
+
+.modal-historial {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    background: rgba(0, 0, 0, .85);
+    backdrop-filter: blur(7px);
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+}
+
+.historial-contenido {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    background: #151519;
+    border: 1px solid #383038;
+    border-top: 3px solid #e50914;
+    border-radius: 15px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .7);
+}
+
+.cerrar-historial {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: #292930;
+    color: #fff;
+    font-size: 17px;
+    border-radius: 8px;
+}
+
+.cerrar-historial:hover {
+    background: #e50914;
+}
+
+.historial-titulo {
+    text-align: center;
+    padding: 10px 20px 25px;
+}
+
+.historial-titulo h2 {
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.historial-titulo p {
+    color: #ff4b55;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.lista-movimientos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.movimiento {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 15px;
+    background: #202025;
+    border: 1px solid #303038;
+    border-radius: 10px;
+}
+
+.movimiento-numero {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: #35171c;
+    color: #ff777d;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.movimiento-info b {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.movimiento-info small {
+    color: #9999a3;
+    font-size: 10px;
+}
+
+.movimiento-precio {
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.btn-deshacer {
+    grid-column: 2 / 4;
+    width: 100%;
+    padding: 9px;
+    background: #302025;
+    color: #ff777d;
+    border: 1px solid #51252d;
+    font-size: 11px;
+}
+
+/* ==========================================
+   PIE DE PÁGINA
+========================================== */
+
+.footer {
+    margin-top: 60px;
+    padding: 20px 0;
+    border-top: 1px solid var(--borde);
+    text-align: center;
+    color: #666670;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+    .main-content {
+        padding: 30px 25px;
+    }
+
+    .categorias-lista {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .tarjeta-evento {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .logo {
+        padding-bottom: 15px;
+    }
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 15px;
+    }
+
+    .menu-titulo {
+        display: none;
+    }
+
+    .menu-item {
+        padding: 10px;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .admin-info {
+        display: none;
+    }
+
+    .bienvenida {
+        padding: 23px;
+        min-height: 160px;
+    }
+
+    .bienvenida h2 {
+        font-size: 22px;
+    }
+
+    .bienvenida-icono {
+        font-size: 42px;
+    }
+
+    .entrada-form {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .tarjeta-evento {
+        padding: 18px;
+    }
+
+    .evento-cabecera h2 {
+        font-size: 21px;
+    }
+
+    .acciones-venta {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-evento .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones-evento {
+        flex-direction: column;
+    }
+
+    .acciones-evento button {
+        width: 100%;
+    }
+
+    .modal-historial {
+        padding: 10px;
+    }
+
+    .historial-contenido {
+        padding: 22px 15px;
+        max-height: 94vh;
+    }
+
+    .movimiento {
+        grid-template-columns: 34px minmax(0, 1fr);
+    }
+
+    .movimiento-precio {
+        grid-column: 2;
+    }
+
+    .btn-deshacer {
+        grid-column: 1 / 3;
+    }
+}
+
+
+
+/* ==========================================
+   AJUSTES DE DISEÑO - BLACK ROCK
+========================================== */
+
+/* Encabezado de cada categoría */
+.categoria-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.categoria-header h4 {
+    margin: 0;
+}
+
+.categoria-total {
+    color: #ff4b55;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Detalles de entradas */
+.categoria-detalles p {
+    margin: 9px 0;
+}
+
+/* Stock */
+.stock-info {
+    margin-top: 15px;
+}
+
+.stock-texto {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #aaaab3;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.stock-barra {
+    height: 8px;
+    width: 100%;
+    background: #38383e;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.stock-progreso {
+    height: 100%;
+    background: linear-gradient(90deg, #a3000a, #ff303a);
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+/* Estados */
+.estado-finalizado {
+    color: #ff777d;
+    background: rgba(229, 9, 20, .13);
+    border-color: rgba(229, 9, 20, .3);
+}
+
+/* Indicadores */
+.evento-indicadores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.indicador {
+    padding: 18px;
+    background: #202025;
+    border: 1px solid #303038;
+    border-radius: 10px;
+}
+
+.indicador span {
+    display: block;
+    color: #9999a3;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.indicador strong {
+    font-size: 23px;
+}
+
+.indicador-recaudacion {
+    border-left: 3px solid #e50914;
+}
+
+/* Colores de los métodos de pago */
+.btn-efectivo {
+    background: #14532d;
+}
+
+.btn-efectivo:hover {
+    background: #16a34a;
+}
+
+.btn-transferencia {
+    background: #1e3a8a;
+}
+
+.btn-transferencia:hover {
+    background: #2563eb;
+}
+
+.btn-credito {
+    background: #581c87;
+}
+
+.btn-credito:hover {
+    background: #9333ea;
+}
+
+/* Reposición */
+.btn-reponer {
+    width: 100%;
+    margin-top: 12px;
+    background: #292930;
+    border: 1px solid #633038;
+}
+
+.btn-reponer:hover {
+    background: #3b252b;
+}
+
+/* Resumen de pagos */
+.resumen-final {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 15px 0 22px;
+}
+
+.resumen-final .sec {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: #202025;
+    border: 1px solid #303038;
+    border-radius: 9px;
+}
+
+.sec span {
+    color: #9999a3;
+    font-size: 11px;
+}
+
+.sec strong {
+    font-size: 15px;
+}
+
+.sec-efectivo {
+    border-top: 2px solid #16a34a !important;
+}
+
+.sec-transferencia {
+    border-top: 2px solid #3b82f6 !important;
+}
+
+.sec-credito {
+    border-top: 2px solid #a855f7 !important;
+}
+
+/* Historial */
+#tituloHistorial {
+    font-size: 20px;
+    margin: 10px 45px 25px 0;
+    overflow-wrap: anywhere;
+}
+
+#contenidoHistorial {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.movimiento-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.movimiento-info strong {
+    font-size: 13px;
+}
+
+.movimiento-info span {
+    font-size: 11px;
+    color: #ff777d;
+}
+
+.movimiento-info small {
+    color: #9999a3;
+    font-size: 10px;
+}
+
+.movimiento-precio {
+    white-space: nowrap;
+}
+
+.btn-deshacer {
+    grid-column: auto;
+}
+
+@media (max-width: 600px) {
+    .evento-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .resumen-final {
+        grid-template-columns: 1fr;
+    }
+
+    .movimiento {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-deshacer {
+        grid-column: auto;
+    }
+}
